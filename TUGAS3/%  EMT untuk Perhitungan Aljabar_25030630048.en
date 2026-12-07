@@ -1,0 +1,1384 @@
+﻿% * EMT untuk Perhitungan Aljabar
+% 
+% Pada notebook ini Anda belajar menggunakan EMT untuk melakukan berbagai perhitungan
+% terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah
+% sebagai berikut:
+% 
+% - Membaca secara cermat dan teliti notebook ini;
+%% - Menerjemahkan teks bahasa Inggris ke bahasa Indonesia;
+%% - Mencoba contoh-contoh perhitungan (perintah EMT) dengan cara meng-ENTER setiap
+% perintah EMT yang ada (pindahkan kursor ke baris perintah)
+%% - Jika perlu Anda dapat memodifikasi perintah yang ada dan memberikan
+% keterangan/penjelasan tambahan terkait hasilnya.
+%% - Menyisipkan baris-baris perintah baru untuk mengerjakan soal-soal Aljabar dari file
+% PDF yang saya berikan;
+%% - Memberi catatan hasilnya.
+%% - Jika perlu tuliskan soalnya pada teks notebook (menggunakan format LaTeX).
+%% - Gunakan tampilan hasil semua perhitungan yang eksak atau simbolik dengan format
+% LaTeX. (Seperti contoh-contoh pada notebook ini.)
+% 
+% ** Contoh pertama
+% 
+% Menyederhanakan bentuk aljabar:
+% 
+% latex: 6x^{-3}y^5\times -7x^2y^{-9}
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-001.png
+% // latex: 6x^{-3}y^5\times -7x^2y^{-9}
+% 
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-002.png
+% // latex: -\frac{42}{x\,y^4}
+% 
+% Menjabarkan:
+% 
+% latex: (6x^{-3}+y^5)(-7x^2-y^{-9})
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-003.png
+% // latex: (6x^{-3}+y^5)(-7x^2-y^{-9})
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-004.png
+% // latex: {\it expand}\left(\left(-\frac{1}{y^9}-7\,x^2\right)\,\left(y^5+  \frac{6}{x^3}\right)\right)=-7\,x^2\,y^5-\frac{1}{y^4}-\frac{6}{x^3  \,y^9}-\frac{42}{x}
+% 
+% ** Baris Perintah (The Command Line)
+% 
+% Sebuah baris perintah pada Euler terdiri dari satu atau beberapa perintah Euler yang diikuti
+% oleh tanda titik koma ";" atau tanda koma ",". Tanda titik koma mencegah pencetakan
+% hasil. Tanda koma setelah perintah terakhir dapat dihilangkan.
+% 
+% Baris perintah berikut hanya akan mencetak hasil dari ekspresi tersebut, bukan
+% penetapan nilai variabel atau perintah formatnya.
+>r:=2; h:=4; pi*r^2*h/3
+16.7551608191
+% Perintah-perintah harus dipisahkan dengan spasi. Baris perintah berikut mencetak
+% kedua hasilnya.
+>pi*2*r*h, %+2*pi*r*h // Ingat tanda % menyatakan hasil perhitungan terakhir sebelumnya
+50.2654824574
+100.530964915
+% Baris perintah dieksekusi sesuai urutan pengguna menekan tombol Enter (Return). Jadi Anda
+% mendapatkan nilai baru setiap kali mengeksekusi baris kedua.
+>x := 1;
+>x := cos(x) // nilai cosinus (x dalam radian)
+0.540302305868
+>x := cos(x)
+0.857553215846
+% Jika dua baris dihubungkan dengan "..." maka kedua baris akan selalu dieksekusi
+% secara bersamaan.
+>x := 1.5; ...
+>x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2, 
+1.41666666667
+1.41421568627
+1.41421356237
+% Ini juga merupakan cara yang baik untuk membagi perintah yang panjang menjadi dua baris atau lebih.
+% Anda dapat menekan Ctrl+Return untuk membagi baris menjadi dua pada posisi kursor saat ini,
+% atau Ctrl+Back untuk menggabungkan kembali baris-baris tersebut.
+% 
+% Untuk melipat (menyembunyikan) semua multibaris tekan Ctrl+L. Baris-baris berikutnya hanya akan
+% terlihat jika salah satunya aktif/diklik. Untuk melipat satu multibaris saja, awali
+% baris pertama dengan "%+ ".
+>%+ x=4+5; ...
+> // Baris ini tidak akan terlihat setelah kursor berpindah dari baris ini
+% Baris yang diawali dengan %% akan sepenuhnya tidak terlihat.
+>%% x^2 // Baris ini tidak akan terlihat.
+81
+% Euler mendukung perulangan (loop) di dalam baris perintah, selama muat dalam satu baris
+% tunggal atau multibaris. Di dalam program, batasan ini tentu saja tidak berlaku.
+% Untuk informasi lebih lanjut, lihat pengantar berikut.
+% 
+>x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung akar 2
+1.5
+1.41666666667
+1.41421568627
+1.41421356237
+1.41421356237
+% Penggunaan multibaris diperbolehkan. Pastikan baris diakhiri dengan " ...".
+>x := 1.5; // komentar diletakkan di sini sebelum ...
+>repeat xnew:=(x+2/x)/2; until xnew~=x; ...
+>   x := xnew; ...
+>end; ...
+>x,
+1.41421356237
+% Struktur bersyarat (kondisional) juga dapat berfungsi.
+>if E^pi>pi^E; then "Thought so!", endif;
+Thought so!
+% 
+% Saat mengeksekusi perintah, kursor dapat berada di posisi mana saja pada baris perintah.
+% Anda dapat kembali ke perintah sebelumnya atau melompat ke perintah berikutnya menggunakan
+% tombol panah. Atau Anda dapat mengeklik bagian komentar di atas perintah untuk menuju perintah tersebut.
+% 
+% Saat Anda menggerakkan kursor di sepanjang baris, pasangan tanda kurung buka dan tutup
+% akan disorot (highlight). Perhatikan juga baris status. Setelah tanda kurung buka dari
+% fungsi sqrt(), baris status akan menampilkan teks bantuan untuk fungsi tersebut. Eksekusi
+% perintah dengan tombol Enter.
+>sqrt(sin(10Â°)/cos(20Â°))
+0.429875017772
+% Untuk melihat bantuan bagi perintah terbaru, buka jendela bantuan dengan menekan F1. Di sana,
+% Anda dapat mengetik teks untuk dicari. Pada baris kosong, bantuan untuk jendela bantuan
+% akan ditampilkan. Anda dapat menekan Escape untuk membersihkan baris, atau menutup jendela bantuan.
+% 
+% Anda dapat mengeklik ganda perintah apa pun untuk membuka bantuan bagi perintah tersebut. Coba
+% klik ganda perintah exp di bawah ini pada baris perintah.
+>exp(log(2.5))
+2.5
+% Anda juga dapat menyalin dan menempel di Euler. Gunakan Ctrl-C dan Ctrl-V untuk melakukannya.
+% Untuk menandai teks, seret mouse atau gunakan Shift bersama tombol panah mana saja. Selain itu,
+% Anda dapat menyalin bagian dalam tanda kurung yang disorot.
+>//
+% 
+% ** Sintaks Dasar (Basic Syntax)
+% 
+% Euler mengenal fungsi-fungsi matematika umum. Seperti yang telah Anda lihat di atas, fungsi
+% trigonometri bekerja dalam radian atau derajat. Untuk mengonversi ke derajat, tambahkan simbol derajat
+% (dengan tombol F7) ke nilainya, atau gunakan fungsi rad(x). Fungsi akar kuadrat disebut
+% sqrt di Euler. Tentu saja, x^(1/2) juga bisa digunakan.
+% 
+% Untuk menetapkan variabel, gunakan "=" atau ":=". Demi kejelasan, pengantar ini
+% menggunakan bentuk yang kedua. Spasi tidak berpengaruh, tetapi spasi antar perintah diperlukan.
+% 
+% Beberapa perintah dalam satu baris dipisahkan dengan "," atau ";". Titik koma menyembunyikan
+% keluaran (output) perintah. Di akhir baris perintah, tanda "," diasumsikan jika tanda ";" tidak ada.
+>g:=9.81; t:=2.5; 1/2*g*t^2
+30.65625
+% EMT menggunakan sintaks pemrograman untuk ekspresi matematika. Untuk memasukkan
+% 
+% latex: e^2 \cdot \left( \frac{1}{3+4 \log(0.6)}+\frac{1}{7} \right)
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-005.png
+% // latex: e^2 \cdot \left( \frac{1}{3+4 \log(0.6)}+\frac{1}{7} \right)
+% 
+% Anda harus memasang tanda kurung dengan benar dan menggunakan / untuk pecahan. Perhatikan
+% tanda kurung yang disorot sebagai bantuan. Perlu diingat bahwa konstanta Euler e ditulis E di EMT.
+>E^2*(1/(3+4*log(0.6))+1/7)
+8.77908249441
+% Untuk menghitung ekspresi yang rumit seperti
+% 
+% latex: \left(\frac{\frac17 + \frac18 + 2}{\frac13 + \frac12}\right)^2 \pi
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-006.png
+% // latex: \left(\frac{\frac17 + \frac18 + 2}{\frac13 + \frac12}\right)^2 \pi
+% 
+% Anda perlu memasukkannya dalam bentuk satu baris mendatar.
+>((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+23.2671801626
+% Berhati-hatilah dalam memberi tanda kurung di sekitar sub-ekspresi yang perlu dihitung terlebih dahulu.
+% EMT membantu Anda dengan menyorot ekspresi yang diakhiri oleh tanda kurung tutup tersebut.
+% Anda juga harus mengetik nama "pi" untuk huruf Yunani pi.
+% 
+% Hasil perhitungan ini adalah bilangan titik mengambang (floating point). Secara baku (default),
+% hasil dicetak dengan ketelitian sekitar 12 digit.
+% Pada baris perintah berikut, kita juga mempelajari cara merujuk ke hasil sebelumnya
+% di dalam baris yang sama.
+>1/3+1/7, fraction %
+0.47619047619
+10/21
+% 
+% Perintah Euler dapat berupa ekspresi maupun perintah primitif. Ekspresi tersusun atas
+% operator dan fungsi. Jika perlu, ekspresi harus memuat tanda kurung untuk memastikan
+% urutan pengerjaan yang benar. Jika ragu, menambahkan tanda kurung adalah langkah yang tepat.
+% Perhatikan bahwa EMT menampilkan tanda kurung buka dan tutup saat baris perintah diedit.
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+14.4978445072
+% Operator numerik pada Euler meliputi:
+% 
+%  + operator tambah atau tanda positif
+%%  - operator kurang atau tanda negatif
+%%  *, / perkalian dan pembagian
+%%  . perkalian matriks
+%%  a^b perpangkatan untuk a positif atau b bilangan bulat (a**b juga berlaku)
+%%  n! operator faktorial
+% 
+% dan masih banyak lagi.
+% 
+% Berikut adalah beberapa fungsi yang mungkin Anda perlukan. Masih banyak fungsi lainnya.
+% 
+%  sin,cos,tan,atan,asin,acos,rad,deg
+%%  log,exp,log10,sqrt,logbase
+%%  bin,logbin,logfac,mod,floor,ceil,round,abs,sign
+%%  conj,re,im,arg,conj,real,complex
+%%  beta,betai,gamma,complexgamma,ellrf,ellf,ellrd,elle
+%%  bitand,bitor,bitxor,bitnot
+% 
+% Beberapa perintah memiliki nama lain (alias), misalnya ln untuk log.
+>ln(E^2), arctan(tan(0.5))
+2
+0.5
+>sin(30Â°)
+0.5
+% Pastikan untuk menggunakan tanda kurung biasa whenever ada keraguan mengenai
+% urutan eksekusi! Bentuk berikut tidak sama dengan (2^3)^4, yang merupakan
+% aturan baku untuk 2^3^4 di EMT (beberapa sistem numerik lain mengerjakannya secara terbalik).
+>2^3^4, (2^3)^4, 2^(3^4)
+2.41785163923e+24
+4096
+2.41785163923e+24
+% ** Bilangan Real (Real Numbers)
+% 
+% Tipe data utama di Euler adalah bilangan real. Bilangan real direpresentasikan dalam format IEEE
+% dengan ketelitian sekitar 16 digit desimal.
+>longest 1/3
+     0.3333333333333333 
+% Representasi biner (dual) internalnya memakan memori 8 byte.
+>printdual(1/3)
+1.0101010101010101010101010101010101010101010101010101*2^-2
+>printhex(1/3)
+5.5555555555554*16^-1
+% ** Untaian Teks (Strings)
+% 
+% Sebuah string di Euler didefinisikan dengan tanda "...".
+>"A string can contain anything."
+A string can contain anything.
+% String dapat digabungkan menggunakan | atau +. Cara ini juga berlaku untuk bilangan,
+% yang secara otomatis akan diubah menjadi string.
+>"The area of the circle with radius " + 2 + " cm is " + pi*4 + " cm^2."
+The area of the circle with radius 2 cm is 12.5663706144 cm^2.
+% Fungsi print juga mengonversi bilangan menjadi string. Fungsi ini dapat menerima parameter
+% jumlah digit dan jumlah tempat desimal (0 untuk keluaran rapat), serta satuan secara opsional.
+>"Golden Ratio : " + print((1+sqrt(5))/2,5,0)
+Golden Ratio : 1.61803
+% Terdapat string khusus bernama none, yang tidak dicetak ke layar. Nilai ini dikembalikan oleh
+% beberapa fungsi ketika hasilnya tidak diperlukan (otomatis dikembalikan jika fungsi tidak memiliki pernyataan return).
+>none
+% Untuk mengubah string menjadi bilangan, cukup evaluasi string tersebut. Ini juga berlaku untuk
+% ekspresi matematika (lihat di bawah).
+>"1234.5"()
+1234.5
+% Untuk mendefinisikan vektor string, gunakan notasi vektor [...].
+>v:=["affe","charlie","bravo"]
+affe
+charlie
+bravo
+% Vektor string kosong dinyatakan dengan [none]. Vektor string dapat digabungkan.
+>w:=[none]; w|v|v
+affe
+charlie
+bravo
+affe
+charlie
+bravo
+% String dapat memuat karakter Unicode. Secara internal, string ini berisi kode UTF-8.
+% Untuk membuat string semacam itu, gunakan u"..." dan salah satu entitas HTML.
+% 
+% String Unicode dapat digabungkan seperti string lainnya.
+>u"&alpha; = " + 45 + u"&deg;" // pdfLaTeX mungkin gagal menampilkan secara benar
+Ã¯Â»Â¿ÃŽÂ± = 45Ã‚Â°
+% I
+>
+% Di dalam komentar, entitas yang sama seperti &alpha;, &beta; dll. dapat digunakan. Ini bisa menjadi
+% alternatif cepat selain LaTeX. (Detail selengkapnya mengenai komentar ada di bawah).
+>//
+% Terdapat beberapa fungsi untuk membuat atau menganalisis string Unicode. Fungsi
+% strtochar() akan mengenali string Unicode, dan menerjemahkannya dengan benar.
+>v=strtochar(u"&Auml; is a German letter")
+[196,  32,  105,  115,  32,  97,  32,  71,  101,  114,  109,  97,  110,
+32,  108,  101,  116,  116,  101,  114]
+% Hasilnya berupa vektor bilangan Unicode. Fungsi kebalikannya adalah chartoutf().
+>v[1]=strtochar(u"&Uuml;")[1]; chartoutf(v)
+Ã¯Â»Â¿ÃƒÅ“ is a German letter
+% Fungsi utf() dapat menerjemahkan string dengan entitas di dalam variabel menjadi string Unicode.
+>s="We have &alpha;=&beta;."; utf(s) // pdfLaTeX mungkin gagal menampilkan secara benar
+Ã¯Â»Â¿We have ÃŽÂ±=ÃŽÂ².
+% Entitas numerik juga dapat digunakan.
+>u"&#196;hnliches"
+Ã¯Â»Â¿Ãƒâ€žhnliches
+% ** Nilai Boolean (Boolean Values)
+% 
+% Nilai Boolean direpresentasikan dengan 1=benar (true) atau 0=salah (false) di Euler.
+% String dapat dibandingkan, sama seperti bilangan.
+>2<1, "apel"<"banana"
+0
+1
+% "and" adalah operator "&&" dan "or" adalah operator "||", seperti pada bahasa C.
+% (Kata "and" dan "or" hanya dapat digunakan dalam kondisi untuk "if".)
+>2<E && E<3
+1
+% Operator Boolean mematuhi aturan bahasa matriks.
+>(1:10)>5, nonzeros(%)
+[0,  0,  0,  0,  0,  1,  1,  1,  1,  1]
+[6,  7,  8,  9,  10]
+% Anda dapat menggunakan fungsi nonzeros() untuk mengekstrak elemen tertentu dari suatu vektor.
+% Pada contoh berikut, kita menggunakan fungsi bersyarat isprime(n).
+>N=2|3:2:99 // N berisi elemen 2 dan bilangan2 ganjil dari 3 s.d. 99
+[2,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29,
+31,  33,  35,  37,  39,  41,  43,  45,  47,  49,  51,  53,  55,  57,
+59,  61,  63,  65,  67,  69,  71,  73,  75,  77,  79,  81,  83,  85,
+87,  89,  91,  93,  95,  97,  99]
+>N[nonzeros(isprime(N))] //pilih anggota2 N yang prima
+[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,
+53,  59,  61,  67,  71,  73,  79,  83,  89,  97]
+% ** Format Keluaran (Output Formats)
+% 
+% Format keluaran baku EMT mencetak 12 digit. Untuk memastikan kita melihat format baku,
+% kita atur ulang formatnya.
+>defformat; pi
+3.14159265359
+% Secara internal, EMT menggunakan standar IEEE untuk bilangan ganda (double) dengan sekitar 16
+% digit desimal. Untuk melihat jumlah digit secara penuh, gunakan perintah "longestformat",
+% atau gunakan operator "longest" untuk menampilkan hasil dalam format terpanjang.
+>longest pi
+      3.141592653589793 
+% Berikut adalah representasi heksadesimal internal dari sebuah bilangan ganda.
+>printhex(pi)
+3.243F6A8885A30*16^0
+% Format keluaran dapat diubah secara permanen dengan perintah format.
+>format(12,5); 1/3, pi, sin(1)
+    0.33333 
+    3.14159 
+    0.84147 
+% Format bakunya adalah format(12).
+>format(12); 1/3
+0.333333333333
+% Fungsi seperti "shortestformat", "shortformat", "longformat" bekerja untuk vektor
+% dengan cara berikut.
+>shortestformat; random(3,8)
+  0.66    0.2   0.89   0.28   0.53   0.31   0.44    0.3 
+  0.28   0.88   0.27    0.7   0.22   0.45   0.31   0.91 
+  0.19   0.46  0.095    0.6   0.43   0.73   0.47   0.32 
+% Format baku untuk skalar adalah format(12), tetapi ini dapat diubah.
+>setscalarformat(5); pi
+3.1416
+% Fungsi "longestformat" juga mengatur format skalar.
+>longestformat; pi
+3.141592653589793
+% Sebagai referensi, berikut daftar format keluaran yang paling penting:
+% 
+%  shortestformat shortformat longformat, longestformat
+%%  format(length,digits) goodformat(length)
+%%  fracformat(length)
+%%  defformat
+% 
+% Ketelitian internal EMT adalah sekitar 16 tempat desimal, sesuai standar IEEE.
+% Bilangan disimpan dalam format internal ini.
+% 
+% Namun format keluaran EMT dapat diatur secara fleksibel.
+>longestformat; pi,
+3.141592653589793
+>format(10,5); pi
+  3.14159 
+% Format bakunya adalah defformat().
+>defformat; // default
+% Terdapat operator singkat yang hanya mencetak satu nilai. Operator "longest"
+% akan mencetak semua digit yang valid dari suatu bilangan.
+>longest pi^2/2
+      4.934802200544679 
+% Terdapat pula operator singkat untuk mencetak hasil dalam format pecahan. Kita
+% sudah menggunakannya di atas.
+>fraction 1+1/2+1/3+1/4
+25/12
+% Karena format internal menggunakan cara biner untuk menyimpan bilangan, nilai 0.1
+% tidak direpresentasikan secara eksak. Galat (error) sedikit terakumulasi, seperti terlihat pada
+% perhitungan berikut.
+>longest 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+ -1.110223024625157e-16 
+% Namun dengan format baku "longformat", Anda tidak akan menyadarinya. Untuk kenyamanan,
+% keluaran dari bilangan yang sangat kecil dibulatkan menjadi 0.
+>0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+0
+% * Ekspresi (Expressions)
+% 
+% String atau nama variabel dapat digunakan untuk menyimpan ekspresi matematika, yang dapat dievaluasi
+% oleh EMT. Untuk melakukannya, gunakan tanda kurung setelah ekspresi. Jika Anda berniat menggunakan string
+% sebagai ekspresi, ikuti kebiasaan menamainya dengan "fx" atau "fxy", dll. Ekspresi memiliki prioritas
+% lebih tinggi daripada fungsi.
+% 
+% Variabel global dapat digunakan dalam evaluasi.
+>r:=2; fx:="pi*r^2"; longest fx()
+      12.56637061435917 
+% Parameter ditetapkan untuk x, y, dan z secara berurutan. Parameter tambahan
+% dapat ditambahkan menggunakan parameter yang ditetapkan nilainya.
+>fx:="a*sin(x)^2"; fx(5,a=-1)
+-0.919535764538
+% Perhatikan bahwa ekspresi akan selalu menggunakan variabel global, meskipun ada
+% variabel di dalam fungsi dengan nama yang sama. (Jika tidak, evaluasi ekspresi
+% dalam fungsi dapat menghasilkan keluaran yang membingungkan bagi pengguna yang memanggil fungsi tersebut.)
+>at:=4; function f(expr,x,at) := expr(x); ...
+>f("at*x^2",3,5) // menghitung 4*3^2 bukan 5*3^2
+36
+% Jika Anda ingin menggunakan nilai lain untuk "at" selain nilai globalnya, Anda perlu
+% menambahkan "at=nilai".
+>at:=4; function f(expr,x,a) := expr(x,at=a); ...
+>f("at*x^2",3,5)
+45
+% Sebagai referensi, koleksi pemanggilan (call collections, dibahas di bagian lain) dapat
+% memuat ekspresi. Jadi contoh di atas dapat dibuat sebagai berikut.
+>at:=4; function f(expr,x) := expr(x); ...
+>f({{"at*x^2",at=5}},3)
+45
+% Ekspresi dalam variabel x sering digunakan persis seperti fungsi.
+%% Perhatikan bahwa mendefinisikan fungsi dengan nama yang sama seperti ekspresi simbolik
+% global akan menghapus variabel tersebut untuk menghindari kebingungan antara ekspresi simbolik dan fungsi.
+>f &= 5*x;
+>function f(x) := 6*x;
+>f(2)
+12
+% Sesuai kesepakatan, ekspresi simbolik atau numerik sebaiknya diberi nama fx, fxy, dll.
+% Skema penamaan ini sebaiknya tidak digunakan untuk fungsi.
+>fx &= diff(x^x,x); $&fx
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-007.png
+% // latex: x^{x}\,\left(\log x+1\right)
+% Bentuk khusus dari sebuah ekspresi memungkinkan variabel apa saja menjadi parameter tanpa nama
+% pada evaluasi ekspresi tersebut, tidak hanya "x", "y", dll. Untuk ini, awali
+% ekspresi dengan "@(variabel) ...".
+>"@(a,b) a^2+b^2", %(4,5)
+@(a,b) a^2+b^2
+41
+% Hal ini memungkinkan manipulasi ekspresi dalam variabel lain bagi fungsi-fungsi EMT
+% yang memerlukan ekspresi dalam "x".
+% 
+% Cara paling dasar untuk mendefinisikan fungsi sederhana adalah menyimpan rumusnya
+% dalam ekspresi simbolik atau numerik. Jika variabel utamanya adalah x, ekspresi tersebut
+% dapat dievaluasi persis seperti fungsi.
+% 
+% Seperti yang terlihat pada contoh berikut, variabel global terbaca selama evaluasi.
+>fx &= x^3-a*x;  ...
+>a=1.2; fx(0.5)
+-0.475
+% Semua variabel lain dalam ekspresi dapat ditentukan saat evaluasi menggunakan
+% parameter yang ditetapkan nilainya.
+>fx(0.5,a=1.1)
+-0.425
+% Sebuah ekspresi tidak harus bersifat simbolik. Ini diperlukan jika ekspresi memuat
+% fungsi yang hanya dikenal di inti numerik (numerical kernel), bukan di Maxima.
+% 
+% * Matematika Simbolik (Symbolic Mathematics)
+% 
+% EMT mengerjakan matematika simbolik dengan bantuan Maxima. Untuk detailnya, mulailah dengan
+% tutorial berikut, atau telusuri referensi untuk Maxima. Pengguna yang sudah mahir di Maxima perlu
+% memperhatikan adanya perbedaan sintaks antara sintaks asli Maxima dan sintaks baku ekspresi
+% simbolik di EMT.
+% 
+% Matematika simbolik terintegrasi secara mulus ke dalam Euler menggunakan tanda &. Setiap ekspresi
+% yang diawali dengan & adalah ekspresi simbolik. Ekspresi ini dievaluasi dan dicetak oleh Maxima.
+% 
+% Pertama-tama, Maxima memiliki aritmetika "tak hingga" yang dapat menangani bilangan yang sangat besar.
+>$&44!
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-008.png
+% // latex: 2658271574788448768043625811014615890319638528000000000
+% Dengan cara ini, Anda dapat menghitung hasil bilangan besar secara eksak. Mari kita hitung
+% 
+% latex: C(44,10) = \frac{44!}{34! \cdot 10!}
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-009.png
+% // latex: C(44,10) = \frac{44!}{34! \cdot 10!}
+>$& 44!/(34!*10!) // nilai C(44,10)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-010.png
+% // latex: 2481256778
+% Tentu saja, Maxima memiliki fungsi yang lebih efisien untuk ini (begitu pula bagian numerik EMT).
+>$binomial(44,10) //menghitung C(44,10) menggunakan fungsi binomial()
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-011.png
+% // latex: 2481256778
+% Untuk mempelajari lebih lanjut tentang fungsi tertentu, klik ganda pada fungsi tersebut. Misalnya,
+% coba klik ganda "&binomial" pada baris perintah sebelumnya. Ini akan membuka dokumentasi Maxima
+% sebagaimana disediakan oleh pembuat program tersebut.
+% 
+% Anda akan mengetahui bahwa bentuk berikut juga berfungsi.
+% 
+% latex: C(x,3)=\frac{x!}{(x-3)!3!}=\frac{(x-2)(x-1)x}{6}
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-012.png
+% // latex: C(x,3)=\frac{x!}{(x-3)!3!}=\frac{(x-2)(x-1)x}{6}
+>$binomial(x,3) // C(x,3)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-013.png
+% // latex: \frac{\left(x-2\right)\,\left(x-1\right)\,x}{6}
+% Jika Anda ingin mengganti x dengan nilai tertentu, gunakan "with".
+>$&binomial(x,3) with x=10 // substitusi x=10 ke C(x,3)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-014.png
+% // latex: 120
+% Dengan cara itu Anda dapat menggunakan penyelesaian suatu persamaan ke dalam persamaan lain.
+% 
+% Ekspresi simbolik dicetak oleh Maxima dalam bentuk 2D. Penyebabnya adalah adanya penanda (flag)
+% simbolik khusus di dalam string tersebut.
+% 
+% Seperti yang telah Anda lihat pada contoh sebelumnya dan berikutnya, jika Anda memasang LaTeX,
+% Anda dapat mencetak ekspresi simbolik dengan LaTeX. Jika tidak, perintah berikut akan memunculkan pesan galat.
+% 
+% Untuk mencetak ekspresi simbolik dengan LaTeX, gunakan $ di depan & (atau Anda dapat menghilangkan &)
+% sebelum perintah. Jangan jalankan perintah Maxima dengan $ jika Anda tidak memasang LaTeX.
+>$(3+x)/(x^2+1)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-015.png
+% // latex: \frac{x+3}{x^2+1}
+% Ekspresi simbolik diurai oleh Euler. Jika Anda memerlukan sintaks yang rumit dalam satu
+% ekspresi, Anda dapat mengapit ekspresi tersebut dalam tanda "...". Menggunakan lebih dari sekadar
+% ekspresi sederhana dimungkinkan, tetapi sangat tidak disarankan.
+>&"v := 5; v^2"
+
+                                  25
+
+% Untuk kelengkapan, perlu dicatat bahwa ekspresi simbolik dapat digunakan dalam program,
+% tetapi harus diapit tanda kutip. Selain itu, jauh lebih efektif memanggil Maxima pada waktu kompilasi jika memungkinkan.
+>$&expand((1+x)^4), $&factor(diff(%,x)) // diff: turunan, factor: faktor
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-016.png
+% // latex: 4\,\left(x+1\right)^3
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-017.png
+% Sekali lagi, % merujuk pada hasil sebelumnya.
+% 
+% Untuk mempermudah, kita simpan penyelesaiannya ke dalam variabel simbolik.
+% Variabel simbolik didefinisikan dengan "&=".
+>fx &= (x+1)/(x^4+1); $&fx
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-018.png
+% // latex: \frac{x+1}{x^4+1}
+% Ekspresi simbolik dapat digunakan dalam ekspresi simbolik lainnya.
+>$&factor(diff(fx,x))
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-019.png
+% // latex: \frac{-3\,x^4-4\,x^3+1}{\left(x^4+1\right)^2}
+% Masukan langsung perintah Maxima juga tersedia. Awali baris perintah dengan "::".
+% Sintaks Maxima disesuaikan dengan sintaks EMT (disebut "mode kompatibilitas").
+>&factor(20!)
+
+                         2432902008176640000
+
+>::: factor(10!)
+
+                               8  4  2
+                              2  3  5  7
+
+>:: factor(20!)
+
+                        18  8  4  2
+                       2   3  5  7  11 13 17 19
+
+% Jika Anda mahir menggunakan Maxima, Anda mungkin ingin memakai sintaks asli Maxima.
+% Anda dapat melakukannya dengan tanda ":::".
+>::: av:g$ av^2;
+
+                                   2
+                                  g
+
+>fx &= x^3*exp(x), $fx
+
+                                 3  x
+                                x  E
+
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-020.png
+% // latex: x^3\,e^{x}
+% Variabel semacam ini dapat digunakan dalam ekspresi simbolik lainnya. Perhatikan bahwa pada
+% perintah berikut, ruas kanan dari &= dievaluasi sebelum ditetapkan ke Fx.
+>&(fx with x=5), $%, &float(%)
+
+                                     5
+                                125 E
+
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-021.png
+% // latex: 125\,e^5
+
+                          18551.64488782208
+
+>fx(5)
+18551.6448878
+>
+% Untuk mengevaluasi ekspresi dengan nilai variabel tertentu, Anda dapat menggunakan operator "with".
+% 
+% Baris perintah berikut juga menunjukkan bahwa Maxima dapat mengevaluasi ekspresi secara numerik dengan float().
+>&(fx with x=10)-(fx with x=5), &float(%)
+
+                                10        5
+                          1000 E   - 125 E
+
+
+                         2.20079141499189e+7
+
+>$factor(diff(fx,x,2))
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-022.png
+% // latex: x\,\left(x^2+6\,x+6\right)\,e^{x}
+% Untuk mendapatkan kode LaTeX dari suatu ekspresi, Anda dapat menggunakan perintah tex.
+>tex(fx)
+x^3\,e^{x}
+% Ekspresi simbolik dapat dievaluasi persis seperti ekspresi numerik.
+>fx(0.5)
+0.206090158838
+% Dalam ekspresi simbolik, cara di atas tidak berfungsi karena Maxima tidak mendukungnya.
+% Sebagai gantinya, gunakan sintaks "with" (bentuk yang lebih rapi dari perintah at(...) milik Maxima).
+>$&fx with x=1/2
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-023.png
+% // latex: \frac{\sqrt{e}}{8}
+% Penetapan nilainya juga dapat bersifat simbolik.
+>$&fx with x=1+t
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-024.png
+% // latex: \left(t+1\right)^3\,e^{t+1}
+>
+% Perintah solve menyelesaikan ekspresi simbolik untuk suatu variabel di Maxima.
+% Hasilnya berupa vektor penyelesaian.
+>$&solve(x^2+x=4,x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-025.png
+% // latex: \left[ x=\frac{-\sqrt{17}-1}{2} , x=\frac{\sqrt{17}-1}{2} \right] 
+% Bandingkan dengan perintah "solve" numerik di Euler, yang memerlukan nilai awal,
+% dan secara opsional nilai target.
+>solve("x^2+x",1,y=4)
+1.56155281281
+% Nilai numerik dari penyelesaian simbolik dapat dihitung dengan mengevaluasi hasil simbolik tersebut.
+% Euler akan membaca melewati penetapan x= dll. Jika Anda tidak memerlukan hasil numerik untuk
+% perhitungan lebih lanjut, Anda juga dapat membiarkan Maxima mencari nilai numeriknya.
+>sol &= solve(x^2+2*x=4,x); $&sol, sol(), $&float(sol)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-026.png
+% // latex: \left[ x=-\sqrt{5}-1 , x=\sqrt{5}-1 \right] 
+[-3.23607,  1.23607]
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-027.png
+% // latex: \left[ x=-3.23606797749979 , x=1.23606797749979 \right] 
+% Untuk mendapatkan penyelesaian simbolik tertentu, kita dapat menggunakan "with" dan indeks.
+>$&solve(x^2+x=1,x), x2 &= x with %[2]; $&x2
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-028.png
+% // latex: \frac{\sqrt{5}-1}{2}
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-029.png
+% Untuk menyelesaikan sistem persamaan, gunakan vektor persamaan. Hasilnya berupa vektor penyelesaian.
+>sol &= solve([x+y=3,x^2+y^2=5],[x,y]); $&sol, $&x*y with sol[1]
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-030.png
+% // latex: 2
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-031.png
+% Ekspresi simbolik dapat memiliki penanda (flags) yang menunjukkan perlakuan khusus di Maxima.
+% Beberapa flag dapat digunakan sebagai perintah juga, sementara yang lain tidak. Flag ditambahkan dengan "|"
+% (bentuk yang lebih rapi dari "ev(...,flags)").
+>$& diff((x^3-1)/(x+1),x) //turunan bentuk pecahan
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-032.png
+% // latex: \frac{3\,x^2}{x+1}-\frac{x^3-1}{\left(x+1\right)^2}
+>$& diff((x^3-1)/(x+1),x) | ratsimp //menyederhanakan pecahan
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-033.png
+% // latex: \frac{2\,x^3+3\,x^2+1}{x^2+2\,x+1}
+>$&factor(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-034.png
+% // latex: \frac{2\,x^3+3\,x^2+1}{\left(x+1\right)^2}
+% * Fungsi (Functions)
+% 
+% Di EMT, fungsi adalah program yang didefinisikan dengan perintah "function". Fungsi dapat berupa
+% fungsi satu baris atau fungsi multibaris.
+%% Fungsi satu baris dapat bersifat numerik atau simbolik. Fungsi numerik satu baris
+% didefinisikan dengan ":=".
+>function f(x) := x*sqrt(x^2+1)
+% Sebagai gambaran umum, kami tampilkan semua kemungkinan definisi fungsi satu baris.
+% Sebuah fungsi dapat dievaluasi persis seperti fungsi bawaan Euler mana pun.
+>f(2)
+4.472135955
+% Fungsi ini juga akan bekerja untuk vektor, mematuhi bahasa matriks Euler, karena
+% ekspresi yang digunakan di dalam fungsi sudah tervektorisasi.
+>f(0:0.1:1)
+[0,  0.100499,  0.203961,  0.313209,  0.430813,  0.559017,  0.699714,
+0.854459,  1.0245,  1.21083,  1.41421]
+% Fungsi dapat digambar grafiknya (diplot). Alih-alih ekspresi, kita hanya perlu memberikan nama fungsinya.
+% 
+% Berbeda dengan ekspresi simbolik atau numerik, nama fungsi harus diberikan dalam bentuk string.
+>solve("f",1,y=1)
+0.786151377757
+% Secara baku, jika Anda perlu menimpa fungsi bawaan, Anda harus menambahkan kata kunci "overwrite".
+% Menimpa fungsi bawaan berbahaya dan dapat menimbulkan masalah bagi fungsi lain yang bergantung padanya.
+% 
+% Anda tetap dapat memanggil fungsi bawaan tersebut dengan awalan "_...", jika fungsi itu ada di inti Euler.
+>function overwrite sin (x) := _sin(xÂ°) // mendefinisikan ulang sinus dalam derajat
+>sin(45)
+0.707106781187
+% Sebaiknya kita hapus pendefinisian ulang sin ini.
+>forget sin; sin(pi/4)
+0.707106781187
+% ** Parameter Baku (Default Parameters)
+% 
+% Fungsi numerik dapat memiliki parameter baku.
+>function f(x,a=1) := a*x^2
+% Menghilangkan parameter ini akan menggunakan nilai bakunya.
+>f(4)
+16
+% Menetapkan nilainya akan menimpa nilai baku tersebut.
+>f(4,5)
+80
+% Parameter yang ditetapkan nilainya juga akan menimpanya. Cara ini banyak digunakan oleh fungsi Euler
+% seperti plot2d, plot3d.
+>f(4,a=1)
+16
+% Jika sebuah variabel bukan merupakan parameter, variabel tersebut harus bersifat global.
+% Fungsi satu baris dapat membaca variabel global.
+>function f(x) := a*x^2
+>a=6; f(2)
+24
+% Namun parameter yang ditetapkan nilainya akan mengesampingkan nilai global tersebut.
+% 
+% Jika argumen tersebut tidak ada dalam daftar parameter yang telah ditentukan sebelumnya,
+% argumen itu harus dideklarasikan dengan ":="!
+>f(2,a:=5)
+20
+% Fungsi simbolik didefinisikan dengan "&=". Fungsi ini didefinisikan di Euler dan Maxima,
+% serta bekerja di kedua lingkungan tersebut. Ekspresi pendefinisiannya dijalankan melalui Maxima sebelum didefinisikan.
+>function g(x) &= x^3-x*exp(-x); $&g(x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-035.png
+% // latex: x^3-x\,e^ {- x }
+% Fungsi simbolik dapat digunakan di dalam ekspresi simbolik.
+>$&diff(g(x),x), $&% with x=4/3
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-036.png
+% // latex: \frac{e^ {- \frac{4}{3} }}{3}+\frac{16}{3}
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-037.png
+% Fungsi ini juga dapat digunakan dalam ekspresi numerik. Tentu saja, ini hanya akan berfungsi jika EMT
+% dapat menafsirkan segala sesuatu di dalam fungsi tersebut.
+>g(5+g(1))
+178.635099908
+% Fungsi-fungsi ini dapat digunakan untuk mendefinisikan fungsi atau ekspresi simbolik lainnya.
+>function G(x) &= factor(integrate(g(x),x)); $&G(c) // integrate: mengintegralkan
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-038.png
+% // latex: \frac{e^ {- c }\,\left(c^4\,e^{c}+4\,c+4\right)}{4}
+>
+>solve(&g(x),0.5)
+0.703467422498
+% Bentuk berikut juga berfungsi, karena Euler menggunakan ekspresi simbolik di dalam fungsi g
+% apabila tidak menemukan variabel simbolik g, dan apabila terdapat fungsi simbolik g.
+>solve(&g,0.5)
+0.703467422498
+>function P(x,n) &= (2*x-1)^n; $&P(x,n)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-039.png
+% // latex: \left(2\,x-1\right)^{n}
+>function Q(x,n) &= (x+2)^n; $&Q(x,n)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-040.png
+% // latex: \left(x+2\right)^{n}
+>$&P(x,4), $&expand(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-041.png
+% // latex: 16\,x^4-32\,x^3+24\,x^2-8\,x+1
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-042.png
+>P(3,4)
+625
+>$&P(x,4)+ Q(x,3), $&expand(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-043.png
+% // latex: 16\,x^4-31\,x^3+30\,x^2+4\,x+9
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-044.png
+>$&P(x,4)-Q(x,3), $&expand(%), $&factor(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-045.png
+% // latex: 16\,x^4-33\,x^3+18\,x^2-20\,x-7
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-046.png
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-047.png
+>$&P(x,4)*Q(x,3), $&expand(%), $&factor(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-048.png
+% // latex: \left(x+2\right)^3\,\left(2\,x-1\right)^4
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-049.png
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-050.png
+>$&P(x,4)/Q(x,1), $&expand(%), $&factor(%)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-051.png
+% // latex: \frac{\left(2\,x-1\right)^4}{x+2}
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-052.png
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-053.png
+>function f(x) &= x^3-x; $&f(x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-054.png
+% // latex: x^3-x
+% Dengan &= fungsi bersifat simbolik, dan dapat digunakan dalam ekspresi simbolik lainnya.
+>$&integrate(f(x),x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-055.png
+% // latex: \frac{x^4}{4}-\frac{x^2}{2}
+% Dengan := fungsi bersifat numerik. Contoh yang baik adalah integral tentu seperti
+% 
+% latex: f(x) = \int_1^x t^t \, dt,
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-056.png
+% // latex: f(x) = \int_1^x t^t \, dt,
+% 
+% yang tidak dapat dievaluasi secara simbolik.
+% 
+% Jika kita mendefinisikan ulang fungsi tersebut dengan kata kunci "map", fungsi itu dapat digunakan
+% untuk vektor x. Secara internal, fungsi dipanggil untuk semua nilai x satu kali, dan hasilnya
+% disimpan dalam sebuah vektor.
+>function map f(x) := integrate("x^x",1,x)
+>f(0:0.5:2)
+[-0.783431,  -0.410816,  0,  0.676863,  2.05045]
+% Fungsi dapat memiliki nilai baku untuk parameternya.
+>function mylog (x,base=10) := ln(x)/ln(base);
+% Sekarang fungsi dapat dipanggil dengan atau tanpa parameter "base".
+>mylog(100), mylog(2^6.7,2)
+2
+6.7
+% Selain itu, parameter yang ditetapkan nilainya juga dapat digunakan.
+>mylog(E^2,base=E)
+2
+% 
+% Sering kali, kita ingin menggunakan fungsi untuk vektor di satu tempat, dan untuk elemen individual
+% di tempat lain. Hal ini dimungkinkan dengan parameter vektor.
+>function f([a,b]) &= a^2+b^2-a*b+b; $&f(a,b), $&f(x,y)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-057.png
+% // latex: y^2-x\,y+y+x^2
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-058.png
+% Fungsi simbolik semacam itu dapat digunakan untuk variabel simbolik.
+% 
+% Namun fungsi tersebut juga dapat digunakan untuk vektor numerik.
+>v=[3,4]; f(v)
+17
+% Terdapat pula fungsi simbolik murni, yang tidak dapat digunakan secara numerik.
+>function lapl(expr,x,y) &&= diff(expr,x,2)+diff(expr,y,2)//turunan parsial kedua
+
+                 diff(expr, y, 2) + diff(expr, x, 2)
+
+>$&realpart((x+I*y)^4), $&lapl(%,x,y)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-059.png
+% // latex: 0
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-060.png
+% Namun tentu saja, fungsi tersebut dapat digunakan dalam ekspresi simbolik atau dalam pendefinisian
+% fungsi simbolik.
+>function f(x,y) &= factor(lapl((x+y^2)^5,x,y)); $&f(x,y)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-061.png
+% // latex: 10\,\left(y^2+x\right)^3\,\left(9\,y^2+x+2\right)
+% Sebagai ringkasan:
+% 
+% - &= mendefinisikan fungsi simbolik,
+%% - := mendefinisikan fungsi numerik,
+%% - &&= mendefinisikan fungsi simbolik murni.
+% 
+% * Menyelesaikan Ekspresi (Solving Expressions)
+% 
+% Ekspresi dapat diselesaikan secara numerik maupun simbolik.
+% 
+% Untuk menyelesaikan ekspresi sederhana satu variabel, kita dapat menggunakan fungsi solve().
+% Fungsi ini memerlukan nilai awal untuk memulai pencarian. Secara internal, solve() menggunakan metode sekan.
+>solve("x^2-2",1)
+1.41421356237
+% Ini berlaku juga untuk ekspresi simbolik. Perhatikan fungsi berikut.
+>$&solve(x^2=2,x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-062.png
+% // latex: \left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+>$&solve(x^2-2,x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-063.png
+% // latex: \left[ x=-\sqrt{2} , x=\sqrt{2} \right] 
+>$&solve(a*x^2+b*x+c=0,x)
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-064.png
+% // latex: \left[ x=\frac{-\sqrt{b^2-4\,a\,c}-b}{2\,a} , x=\frac{\sqrt{b^2-4\,  a\,c}-b}{2\,a} \right] 
+>$&solve([a*x+b*y=c,d*x+e*y=f],[x,y])
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-065.png
+% // latex: \left[ \left[ x=-\frac{c\,e}{b\,\left(d-5\right)-a\,e} , y=\frac{c  \,\left(d-5\right)}{b\,\left(d-5\right)-a\,e} \right]  \right] 
+>
+>
+>px &= 4*x^8+x^7-x^4-x; $&px
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-066.png
+% // latex: 4\,x^8+x^7-x^4-x
+% Sekarang kita mencari titik di mana nilai polinomial tersebut adalah 2. Pada solve(), nilai target
+% baku y=0 dapat diubah menggunakan variabel yang ditetapkan nilainya.
+%% Kita gunakan y=2 dan periksa dengan mengevaluasi polinomial pada hasil sebelumnya.
+>solve(px,1,y=2), px(%)
+0.966715594851
+2
+% Menyelesaikan ekspresi simbolik dalam bentuk simbolik menghasilkan daftar penyelesaian.
+% Kita menggunakan penyelesai simbolik solve() yang disediakan oleh Maxima.
+>sol &= solve(x^2-x-1,x); $&sol
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-067.png
+% // latex: \left[ x=\frac{1-\sqrt{5}}{2} , x=\frac{\sqrt{5}+1}{2} \right] 
+% Cara termudah untuk mendapatkan nilai numeriknya adalah mengevaluasi penyelesaian tersebut
+% secara numerik persis seperti sebuah ekspresi.
+>longest sol()
+    -0.6180339887498949       1.618033988749895 
+% Untuk menggunakan penyelesaian secara simbolik dalam ekspresi lain, cara termudah adalah dengan "with".
+>$&x^2 with sol[1], $&expand(x^2-x-1 with sol[2])
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-068.png
+% // latex: 0
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-069.png
+% 
+% Menyelesaikan sistem persamaan secara simbolik dapat dilakukan menggunakan vektor persamaan dan
+% penyelesai simbolik solve(). Jawabannya berupa daftar dari daftar persamaan.
+>$&solve([x+y=2,x^3+2*y+x=4],[x,y])
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-070.png
+% // latex: \left[ \left[ x=-1 , y=3 \right]  , \left[ x=1 , y=1 \right]  ,   \left[ x=0 , y=2 \right]  \right] 
+% Fungsi f() dapat membaca variabel global. Namun sering kali kita ingin menggunakan parameter lokal.
+% 
+% latex: a^x-x^a = 0.1
+% %image% %  EMT untuk Perhitungan Aljabar_25030630048-071.png
+% // latex: a^x-x^a = 0.1
+% 
+% dengan a=3.
+>function f(x,a) := x^a-a^x;
+% Salah satu cara mengirimkan parameter tambahan ke f() adalah menggunakan daftar (list) berisi
+% nama fungsi dan parameternya (cara lainnya adalah parameter titik koma).
+>solve({{"f",3}},2,y=0.1)
+2.54116291558
+% Ini juga berfungsi untuk ekspresi. Namun elemen daftar yang diberi nama harus digunakan.
+% (Selengkapnya tentang daftar/list ada pada tutorial mengenai sintaks EMT).
+>solve({{"x^a-a^x",a=3}},2,y=0.1)
+2.54116291558
+% * Menyelesaikan Pertidaksamaan
+% 
+% Untuk menyelesaikan pertidaksamaan, EMT tidak akan dapat melakukannya,
+% melainkan dengan bantuan Maxima, artinya secara eksak (simbolik).
+% Perintah Maxima yang digunakan adalah fourier_elim(), yang harus
+% dipanggil dengan perintah "load(fourier_elim)" terlebih dahulu.
+>&load(fourier_elim)
+
+        C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\
+ourier_elim/fourier_elim.lisp
+
+>$&fourier_elim([x^2 - 1>0],[x]) // x^2-1 > 0
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-072.png
+% // latex: \left[ 1<x \right] \lor \left[ x<-1 \right] 
+>$&fourier_elim([x^2 - 1<0],[x]) // x^2-1 < 0
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-073.png
+% // latex: \left[ -1<x , x<1 \right] 
+>$&fourier_elim([x^2 - 1 # 0],[x]) // x^-1 <> 0
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-074.png
+% // latex: \left[ -1<x , x<1 \right] \lor \left[ 1<x \right] \lor \left[ x<-1   \right] 
+>$&fourier_elim([x # 6],[x])
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-075.png
+% // latex: \left[ x<6 \right] \lor \left[ 6<x \right] 
+>$&fourier_elim([x < 1, x > 1],[x]) // tidak memiliki penyelesaian
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-076.png
+% // latex: {\it emptyset}
+>$&fourier_elim([minf < x, x < inf],[x]) // solusinya R
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-077.png
+% // latex: {\it universalset}
+>$&fourier_elim([x^3 - 1 > 0],[x])
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-078.png
+% // latex: \left[ 1<x , x^2+x+1>0 \right] \lor \left[ x<1 , -x^2-x-1>0   \right] 
+>$&fourier_elim([cos(x) < 1/2],[x]) // ??? gagal
+ %image% %  EMT untuk Perhitungan Aljabar_25030630048-079.png
+% // latex: \left[ 1-2\,\cos x>0 \right] 
+>
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[x,y]) // sistem pertidaksamaan
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[y,x])
+>$&fourier_elim((x + y < 5) and (x - y >8),[x,y])
+>$&fourier_elim(((x + y < 5) and x < 1) or  (x - y >8),[x,y])
+>&fourier_elim([max(x,y) > 6, x # 8, abs(y-1) > 12],[x,y])
+
+        [6 < x, x < 8, y < - 11] or [8 < x, y < - 11]
+ or [x < 8, 13 < y] or [x = y, 13 < y] or [8 < x, x < y, 13 < y]
+ or [y < x, 13 < y]
+
+>$&fourier_elim([(x+6)/(x-9) <= 6],[x])
+>
+% * Bahasa Matriks (The Matrix Language)
+% 
+% Dokumentasi inti EMT memuat pembahasan mendetail mengenai bahasa matriks pada Euler.
+% 
+% Vektor dan matriks dimasukkan menggunakan tanda kurung siku, elemen dipisahkan dengan
+% koma, dan baris dipisahkan dengan titik koma.
+>A=[1,2;3,4]
+            1             2 
+            3             4 
+% Perkalian matriks dinyatakan dengan tanda titik.
+>b=[3;4]
+            3 
+            4 
+>b' // transpos b
+[3,  4]
+>inv(A) // invers A
+           -2             1 
+          1.5          -0.5 
+>A.b // perkalian matriks
+           11 
+           25 
+>A.inv(A)
+            1             0 
+            0             1 
+% Poin utama dari bahasa matriks adalah semua fungsi dan operator bekerja elemen demi elemen.
+>A.A
+            7            10 
+           15            22 
+>A^2 // perpangkatan elemen-elemen A
+            1             4 
+            9            16 
+>A.A.A
+           37            54 
+           81           118 
+>power(A,3) // perpangkatan matriks
+           37            54 
+           81           118 
+>A/A // pembagian elemen-elemen matriks yang seletak
+            1             1 
+            1             1 
+>A/b // pembagian elemen2 A oleh elemen2 b kolom demi kolom (karena b vektor kolom)
+     0.333333      0.666667 
+         0.75             1 
+>A\b // hasilkali invers A dan b, A^(-1)b 
+           -2 
+          2.5 
+>inv(A).b
+           -2 
+          2.5 
+>A\A   //A^(-1)A
+            1             0 
+            0             1 
+>inv(A).A
+            1             0 
+            0             1 
+>A*A // perkalian elemen-elemen matriks seletak
+            1             4 
+            9            16 
+% Ini bukanlah perkalian matriks, melainkan perkalian elemen demi elemen. Hal yang sama berlaku untuk vektor.
+>b^2 // perpangkatan elemen-elemen matriks/vektor
+            9 
+           16 
+% 
+% Jika salah satu operan adalah vektor atau skalar, operan tersebut akan diperluas secara alami.
+>2*A
+            2             4 
+            6             8 
+% Misalnya, jika operannya adalah vektor kolom, elemen-elemennya diterapkan ke semua baris A.
+>[1,2]*A
+            1             4 
+            3             8 
+% Jika berupa vektor baris, elemennya diterapkan ke semua kolom A.
+>A*[2,3]
+            2             6 
+            6            12 
+% Perkalian ini dapat dibayangkan seolah-olah vektor baris v telah digandakan untuk membentuk
+% matriks dengan ukuran yang sama dengan A.
+>dup([1,2],2) // dup: menduplikasi/menggandakan vektor [1,2] sebanyak 2 kali (baris)
+            1             2 
+            1             2 
+>A*dup([1,2],2) 
+            1             4 
+            3             8 
+% Hal ini juga berlaku untuk dua vektor yang satu berupa vektor baris dan lainnya vektor kolom.
+% Kita menghitung i*j untuk i,j dari 1 sampai 5. Triknya adalah mengalikan 1:5 dengan transposnya.
+% Bahasa matriks Euler secara otomatis menghasilkan tabel nilai.
+>(1:5)*(1:5)' // hasilkali elemen-elemen vektor baris dan vektor kolom
+            1             2             3             4             5 
+            2             4             6             8            10 
+            3             6             9            12            15 
+            4             8            12            16            20 
+            5            10            15            20            25 
+% Sekali lagi, ingat bahwa ini bukanlah perkalian matriks!
+>(1:5).(1:5)' // hasilkali vektor baris dan vektor kolom
+55
+>sum((1:5)*(1:5)) // sama hasilnya
+55
+% Bahkan operator seperti < atau == bekerja dengan cara yang sama.
+>(1:10)<6 // menguji elemen-elemen yang kurang dari 6
+[1,  1,  1,  1,  1,  0,  0,  0,  0,  0]
+% Misalnya, kita dapat menghitung banyaknya elemen yang memenuhi syarat tertentu dengan fungsi sum().
+>sum((1:10)<6) // banyak elemen yang kurang dari 6
+5
+% Euler memiliki operator perbandingan, seperti "==", yang memeriksa kesamaan.
+% 
+% Kita memperoleh vektor berisi 0 dan 1, di mana 1 berarti benar (true).
+>t=(1:10)^2; t==25 //menguji elemen2 t yang sama dengan 25 (hanya ada 1)
+[0,  0,  0,  0,  1,  0,  0,  0,  0,  0]
+% Dari vektor semacam itu, "nonzeros" memilih elemen-elemen yang bukan nol.
+% 
+% Dalam kasus ini, kita memperoleh indeks dari semua elemen yang lebih besar dari 50.
+>nonzeros(t>50) //indeks elemen2 t yang lebih besar daripada 50
+[8,  9,  10]
+% Tentu saja, kita dapat menggunakan vektor indeks ini untuk memperoleh nilai yang bersesuaian di dalam t.
+>t[nonzeros(t>50)] //elemen2 t yang lebih besar daripada 50
+[64,  81,  100]
+% Sebagai contoh, mari kita cari semua bilangan kuadrat dari 1 sampai 1000 yang bersisa 5 modulo 11
+% dan bersisa 3 modulo 13.
+>t=1:1000; nonzeros(mod(t^2,11)==5 && mod(t^2,13)==3)
+[4,  48,  95,  139,  147,  191,  238,  282,  290,  334,  381,  425,
+433,  477,  524,  568,  576,  620,  667,  711,  719,  763,  810,  854,
+862,  906,  953,  997]
+% EMT tidak sepenuhnya efektif untuk perhitungan bilangan bulat karena menggunakan bilangan titik
+% mengambang presisi ganda secara internal. Namun, fitur ini sering kali sangat berguna.
+% 
+% Kita dapat memeriksa keprimaan bilangan. Mari kita cari tahu berapa banyak bilangan kuadrat ditambah 1
+% yang merupakan bilangan prima.
+>t=1:1000; length(nonzeros(isprime(t^2+1)))
+112
+% Fungsi nonzeros() hanya bekerja untuk vektor. Untuk matriks, tersedia fungsi mnonzeros().
+>seed(2); A=random(3,4)
+     0.765761      0.401188      0.406347      0.267829 
+      0.13673      0.390567      0.495975      0.952814 
+     0.548138      0.006085      0.444255      0.539246 
+% Fungsi ini mengembalikan indeks elemen-elemen yang bukan nol.
+>k=mnonzeros(A<0.4) //indeks elemen2 A yang kurang dari 0,4
+            1             4 
+            2             1 
+            2             2 
+            3             2 
+% Indeks-indeks ini dapat digunakan untuk menetapkan elemen tersebut ke suatu nilai tertentu.
+>mset(A,k,0) //mengganti elemen2 suatu matriks pada indeks tertentu
+     0.765761      0.401188      0.406347             0 
+            0             0      0.495975      0.952814 
+     0.548138             0      0.444255      0.539246 
+% Fungsi mset() juga dapat menetapkan elemen pada indeks tersebut ke entri dari matriks lain.
+>mset(A,k,-random(size(A)))
+     0.765761      0.401188      0.406347     -0.126917 
+    -0.122404     -0.691673      0.495975      0.952814 
+     0.548138     -0.483902      0.444255      0.539246 
+% Elemen-elemen tersebut juga dapat diambil ke dalam sebuah vektor.
+>mget(A,k)
+[0.267829,  0.13673,  0.390567,  0.006085]
+% Fungsi lain yang berguna adalah extrema, yang mengembalikan nilai minimum dan maksimum
+% pada setiap baris matriks beserta posisinya.
+>ex=extrema(A)
+     0.267829             4      0.765761             1 
+      0.13673             1      0.952814             4 
+     0.006085             2      0.548138             1 
+% Kita dapat menggunakan ini untuk mengekstrak nilai maksimum pada setiap baris.
+>ex[,3]'
+[0.765761,  0.952814,  0.548138]
+% Ini tentu saja sama dengan fungsi max().
+>max(A)'
+[0.765761,  0.952814,  0.548138]
+% Namun dengan mget(), kita dapat mengekstrak indeks dan menggunakan informasi ini untuk
+% mengambil elemen pada posisi yang sama dari matriks lain.
+>j=(1:rows(A))'|ex[,4], mget(-A,j)
+            1             1 
+            2             4 
+            3             1 
+[-0.765761,  -0.952814,  -0.548138]
+% 
+% * Fungsi Matriks Lainnya (Other Matrix Functions)
+% 
+% Untuk membangun matriks, kita dapat menumpuk satu matriks di atas matriks lainnya. Jika
+% keduanya tidak memiliki jumlah kolom yang sama, matriks yang lebih sempit akan diisi dengan 0.
+>v=1:3; v_v
+            1             2             3 
+            1             2             3 
+% Demikian pula, kita dapat menggabungkan dua matriks secara berdampingan (horizontal), jika
+% keduanya memiliki jumlah baris yang sama.
+>A=random(3,4); A|v'
+     0.032444     0.0534171      0.595713      0.564454             1 
+      0.83916      0.175552      0.396988       0.83514             2 
+    0.0257573      0.658585      0.629832      0.770895             3 
+% Jika tidak memiliki jumlah baris yang sama, matriks yang lebih pendek diisi dengan 0.
+% 
+% Terdapat pengecualian untuk aturan ini. Bilangan real yang digabungkan dengan vektor akan
+% digunakan sebagai kolom atau baris yang seluruh elemennya bernilai bilangan real tersebut.
+>1|v|4
+[1,  1,  2,  3,  4]
+% Dimungkinkan pula untuk membuat matriks berisi vektor baris dan vektor kolom.
+>[v;v]
+            1             2             3 
+            1             2             3 
+>[:v,v']
+            1             1 
+            2             2 
+            3             3 
+% Tujuan utama dari hal ini adalah untuk menafsirkan vektor dari vektor kolom sebagai matriks kolom.
+>"[x,x^2]"(v')
+            1             1 
+            2             4 
+            3             9 
+% Untuk memperoleh ukuran dari A, kita dapat menggunakan fungsi-fungsi berikut.
+>C=zeros(2,4); rows(C), cols(C), size(C), length(C)
+2
+4
+[2,  4]
+4
+% Untuk vektor, terdapat fungsi length().
+>length(2:10)
+9
+% Terdapat banyak fungsi lain yang menghasilkan matriks.
+>ones(2,2), diag(1:3,0), eye(3)
+            1             1 
+            1             1 
+            1             0             0 
+            0             2             0 
+            0             0             3 
+            1             0             0 
+            0             1             0 
+            0             0             1 
+% Kita juga dapat membentuk matriks dengan cara berikut.
+>v:=1:3; v_v_v
+            1             2             3 
+            1             2             3 
+            1             2             3 
+% Fungsi dup() sangat berguna dalam hal ini.
+>dup(1:3,3)
+            1             2             3 
+            1             2             3 
+            1             2             3 
+% Fungsi lain yang bermanfaat adalah linsolve, yang menyelesaikan sistem persamaan linear.
+% 
+% Sebagai contoh, selesaikan sistem persamaan linear berikut
+% 
+% latex: A \cdot x = b
+% 
+% di mana A adalah matriks persegi, dan b adalah vektor kolom.
+>A=[1,2,3;4,5,6;7,1,9]; b=[1;2;3];
+>x=A\b
+            0 
+            0 
+     0.333333 
+% Kita dapat memverifikasi hasilnya dengan mengalikan matriks tersebut.
+>A.x
+            1 
+            2 
+            3 
+% Operator \ memiliki kegunaan lebih jauh: untuk sistem yang kelebihan persamaan (overdetermined),
+% operator ini menghasilkan penyelesaian kuadrat terkecil (least squares), dan untuk sistem yang
+% kekurangan persamaan (underdetermined), menghasilkan penyelesaian dengan norm minimal.
+% 
+% Untuk mengetahui informasi lebih lanjut tentang suatu fungsi, buka jendela bantuan dan cari fungsi tersebut.
+>
+% ** Penomoran Indeks Sub-matriks (Sub-Matrix Indexing)
+% 
+% Untuk memilih elemen ke-2 dari suatu vektor:
+>v:=[1,2,3,4,5]; v[2]
+2
+% Pada matriks, diperlukan dua indeks: baris dan kolom.
+>A:=[1,2,3;4,5,6;7,8,9]; A[2,3]
+6
+% Kita dapat menggunakan vektor indeks untuk memilih sub-vektor atau sub-matriks.
+>v[2:4]
+[2,  3,  4]
+>A[1:2,2:3]
+            2             3 
+            5             6 
+% Untuk memilih seluruh baris atau kolom, cukup kosongkan indeks yang bersesuaian.
+>A[,2]
+            2 
+            5 
+            8 
+% Sebuah vektor sebagai indeks pertama dari matriks akan memilih baris-baris yang bersesuaian.
+>A[[1,3]]
+            1             2             3 
+            7             8             9 
+% Indeks negatif menghitung dari akhir matriks (atau vektor).
+>v[-1]
+5
+% Kita juga dapat memodifikasi bagian dari matriks dengan cara ini.
+>A[1:2,1:2]=zeros(2,2)
+            0             0             3 
+            0             0             6 
+            7             8             9 
+% Kita bahkan dapat menyisipkan baris atau kolom dengan cara berikut.
+>A[2]=0
+            0             0             3 
+            0             0             0 
+            7             8             9 
+% Ini setara dengan A[2,]=0. Untuk mengubah nilai satu kolom saja, gunakan A[,2]=0.
+% 
+% Terkadang, kita perlu mengindeks matriks seperti vektor 1 dimensi. Gunakan setmatrix() dan getmatrix(),
+% atau gunakan indeks seperti A{4}.
+>A{7}
+7
+% Penomoran indeks berjalan baris demi baris!
+>
+% ** Pengurutan dan Pengacakan (Sorting and Shuffling)
+% 
+% Fungsi sort() mengurutkan sebuah vektor.
+>sort([5,6,4,8,1,9])
+[1,  4,  5,  6,  8,  9]
+% Sering kali kita perlu mengetahui indeks dari elemen yang telah diurutkan dalam vektor asalnya.
+% Hal ini dapat dilakukan dengan hasil keluaran kedua dari sort().
+>{v,ind}=sort([5,6,4,8,1,9]); v, ind
+[1,  4,  5,  6,  8,  9]
+[5,  3,  1,  2,  4,  6]
+% Fungsi shuffle() mengacak urutan elemen-elemen dalam sebuah vektor secara acak.
+>shuffle(1:10)
+[4,  5,  10,  6,  8,  9,  1,  7,  2,  3]
+% ** Aljabar Linear (Linear Algebra)
+% 
+% EMT memiliki banyak fungsi untuk menyelesaikan sistem linear, sistem renggang (sparse), atau masalah regresi.
+% 
+% Untuk sistem persamaan linear $Ax=b$, Anda dapat menggunakan metode eliminasi Gauss, matriks invers,
+% atau pencocokan linear (linear fit). Operator $A\backslash b$ menggunakan versi eliminasi Gauss jika A berbentuk persegi.
+>A=[1,2;3,4]; b=[5;6]; A\b
+           -4 
+          4.5 
+% Sebagai contoh lain, kita bangkitkan matriks berukuran 200x200 dan jumlah baris-barisnya. Kemudian kita
+% selesaikan $Ax=b$ menggunakan 3 metode: matriks invers, $A\backslash b$, dan lu() (dekomposisi LU).
+>A=normal(200,200); b=sum(A);
+>longest totalmax(abs(inv(A).b-1))
+  8.731149137020111e-11 
+>longest totalmax(abs(A\b-1))
+  2.664535259100376e-15 
+>longest totalmax(abs(lu(A,b)-1))
+  2.664535259100376e-15 
+% Jika sistem persamaan berbentuk kelebihan persamaan (overdetermined), operator $A\backslash b$
+% menghitung penyelesaian kuadrat terkecil.
+>A=[1,2;3,4;5,6]; b=[1;2;3]; A\b
+            0 
+          0.5 
+% Untuk sistem persamaan renggang (sparse), terdapat berbagai metode berbeda. Silakan lihat
+% referensi untuk informasi selengkapnya.
+% 
+% ** Fungsi Vektor dan Matriks (Vector and Matrix Functions)
+% 
+% Kita telah melihat bahwa fungsi seperti sin(), cos(), dll. bekerja pada setiap elemen matriks.
+% Banyak fungsi lain bekerja pada baris-baris matriks. Secara baku, fungsi-fungsi ini diterapkan pada
+% setiap baris dari matriks.
+>A=1:5; prod(A) // hasil kali semua elemen
+120
+>A=[1,2,3;4,5,6]; sum(A) // jumlah per baris
+            6 
+           15 
+% Untuk menjumlahkan semua elemen dari suatu matriks, gunakan totalsum().
+>totalsum(A)
+21
+% Kita juga dapat menjumlahkan seluruh kolom dengan mentranspos matriks terlebih dahulu.
+>sum(A')'
+[6,  15]
+% Fungsi cumsum() dan cumprod() menghitung jumlah kumulatif dan hasil kali kumulatif.
+>cumsum(1:5)
+[1,  3,  6,  10,  15]
+% 
+% ** Angka Biner dan Heksadesimal (Binary and Hexadecimal Numbers)
+% 
+% Bilangan dapat dimasukkan dalam format heksadesimal atau biner.
+>0xff, 0b1101
+255
+13
+% Untuk mencetak suatu bilangan dalam format biner atau heksadesimal, gunakan fungsi bin() atau hex().
+>bin(13), hex(255)
+0b1101
+0xff
+% Terdapat pula fungsi untuk operasi logika tingkat bit (bitwise).
+>bitand(0b1100,0b1010)
+8
+% 
+% ** Bahasa Pemrograman Euler (The Euler Programming Language)
+% 
+% Euler merupakan bahasa pemrograman penuh dengan struktur perulangan (loop), percabangan (if),
+% serta variabel lokal.
+% 
+% Berikut adalah fungsi untuk menghitung nilai faktorial.
+>function fak (n) ...
+$  res=1;
+$  for i=2 to n;
+$    res=res*i;
+$  end;
+$  return res;
+$endfunction
+>fak(5)
+120
+% Fungsi dapat memanggil dirinya sendiri secara rekursif.
+>function fakrek (n) ...
+$  if n<=1 then return 1;
+$  else return n*fakrek(n-1);
+$  endif;
+$endfunction
+>fakrek(5)
+120
+% 
+% ** Aritmetika Interval (Interval Arithmetic)
+% 
+% Euler mendukung aritmetika interval untuk membatasi galat pembulatan secara otomatis.
+>a=~1,2~; b=~3,4~; a+b
+~4,6~
+>sin(~0,1~)
+~0,0.84~
+> ...
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% 
+% * Latihan Soal Aljabar
+% 
+% Silakan sisipkan baris-baris perintah baru di bawah ini untuk
+% mengerjakan soal-soal Aljabar dari file PDF yang diberikan beserta
+% catatan penjelasannya.
+% 
+% // 1. Menyederhanakan Aljabar (Gunakan tanda & untuk mode simbolik
+% Maxima)
+% 
+% 
+% 
+% 
+% 
+% 
+>& (6*a^5*b^2)*(-3*a^2*b^4)
+
+                                    7  6
+                              - 18 a  b
+
+% // 2. Memfaktorkan Polinomial
+% 
+>& factor(x^2 + 7*x + 12)
+
+                           (x + 3) (x + 4)
+
+% // 3. Menyelesaikan Persamaan Linear
+>& solve(4*(2*x - 1) = 3*(x + 2), x)
+
+                               [x = 2]
+
+% // 4. Menghitung Logaritma (Basis 3 dari 81)
+>log(81)/log(3)
+4
+theta := atan(3/4);
+sin(theta), cos(theta), tan(theta)
+% // 5. Menghitung Trigonometri (Contoh sin, cos, tan dari sudut)
+>theta := atan(3/4);
+sin(theta), cos(theta), tan(theta)
+Space between commands expected!
+Found: 
+sin(theta), cos(theta), tan(theta) (character 10)
+You can disable this in the Options menu.
+Error in:
+theta := atan(3/4);
+sin(theta), cos(theta), tan(theta) ...
+                   ^
+>
