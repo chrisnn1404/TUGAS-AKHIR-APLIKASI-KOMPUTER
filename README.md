@@ -1,12 +1,12 @@
 # TUGAS-AKHIR-APLIKASI-KOMPUTER
 
-Portofolio tugas akhir mata kuliah **Aplikasi Komputer (EMT-LaTeX)**
+Portofolio tugas akhir mata kuliah **Aplikasi Komputer**
 
 | | |
 |---|---|
 | **Nama** | Anargya Apta Krisnayogha |
 | **NIM** | 25030630048 |
-| **Mata Kuliah** | Aplikasi Komputer (EMT-LaTeX) |
+| **Mata Kuliah** | Aplikasi Komputer |
 | **GitHub** | [@chrisnn1404](https://github.com/chrisnn1404) |
 | **Repositori** | [TUGAS-AKHIR-APLIKASI-KOMPUTER](https://github.com/chrisnn1404/TUGAS-AKHIR-APLIKASI-KOMPUTER) |
 
